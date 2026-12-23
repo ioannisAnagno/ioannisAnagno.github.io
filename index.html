@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="VXXSv-L4Z-suAfQ-T0GDFkyDKDFERoWih0VAg7FhEyQ"/>
+    <title>Ioannis Anagnostides - Personal webpage</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1a1a2e;
+            --color-accent: #c7522a;
+            --color-secondary: #5a6b8c;
+            --color-background: #fdfdf8;
+            --color-surface: #ffffff;
+            --color-text: #2d2d3a;
+            --color-text-light: #6b7280;
+            --spacing-unit: 1.5rem;
+            --max-width: 960px;
+            --research-max-width: 1040px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.7;
+            font-size: 17px;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* Animated background accent */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(199, 82, 42, 0.03) 0%, transparent 70%);
+            z-index: -1;
+            animation: breathe 20s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+            50% { transform: scale(1.1) translate(-5%, 5%); opacity: 0.3; }
+        }
+
+        header {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: calc(var(--spacing-unit) * 4) var(--spacing-unit) calc(var(--spacing-unit) * 3);
+            position: relative;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .header-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .intro-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .profile-photo {
+            flex-shrink: 0;
+            width: 280px;
+            height: 280px;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+        }
+
+        .profile-photo img {
+            display: block;
+            width: 130%;
+            height: 130%;
+            margin: -25% 0 0 -15%;
+            object-fit: cover;
+            object-position: 20% 50%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 300;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-surface);
+            border: 2px solid var(--color-accent);
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--color-accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(199, 82, 42, 0.3);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .intro {
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            max-width: 700px;
+            line-height: 1.8;
+            margin-top: 2rem;
+        }
+
+        .intro a {
+            color: var(--color-accent);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-accent);
+            transition: all 0.3s ease;
+        }
+
+        .intro a:hover {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        nav {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            background: rgba(253, 253, 248, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            animation: slideDown 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+            padding: 1.25rem 0;
+        }
+
+        nav a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--color-accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            max-width: var(--research-max-width);
+            margin: 0 auto;
+            padding: calc(var(--spacing-unit) * 3) var(--spacing-unit);
+        }
+
+        main > section:not(#research) {
+            max-width: var(--max-width);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #research .course-header-with-image {
+            gap: 3rem;
+        }
+
+        section {
+            margin-bottom: calc(var(--spacing-unit) * 5);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        section:nth-child(1) { animation-delay: 0.4s; }
+        section:nth-child(2) { animation-delay: 0.5s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.7s; }
+        section:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.75rem;
+            font-weight: 400;
+            color: var(--color-primary);
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--color-accent);
+        }
+
+        .publication {
+            margin-bottom: 0.1rem;  /* Much tighter */
+            padding-left: 2rem;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .publication:hover {
+            border-left-color: var(--color-accent);
+            padding-left: 2.5rem;
+        }
+
+        .publication-title {
+            font-family: 'Cormorant Garamond';
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .publication-venue {
+            color: var(--color-secondary);
+            font-style: italic;
+            margin-bottom: 0.1rem;
+            font-size: 1rem;
+            display: inline;
+        }
+
+        .publication-details {
+            display: flex;
+            gap: 0.5rem;  /* Change from 0rem to 0.5rem */
+            align-items: center;
+        }
+
+        .publication-authors {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        .paper-link {
+            display: inline;
+            /* Remove margin-left: 0.5rem; */
+            color: var(--color-accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .paper-link:hover {
+            color: var(--color-primary);
+            padding-left: 4px;
+        }
+
+        .course-card {
+            background: var(--color-surface);
+            border-radius: 8px;
+            padding: calc(var(--spacing-unit) * 1.5);
+            margin-bottom: var(--spacing-unit);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--color-accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: bottom;
+        }
+
+        .course-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .course-card:hover::before {
+            transform: scaleY(1);
+            transform-origin: top;
+        }
+
+        .course-header-with-image {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-header-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .course-image {
+            flex-shrink: 0;
+            width: 200px;
+            height: 200px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .research-image {
+            flex-shrink: 0;
+            width: 280px;
+            height: 280px;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            align-self: flex-start;  /* Add this line */
+        }
+
+        .research-image.convergence-image {
+            width: 320px;
+            height: auto;
+            aspect-ratio: 1.85 / 1;
+            align-self: center;
+        }
+
+        .research-image.mechanism-image {
+            width: 360px;
+            height: auto;
+            aspect-ratio: 1.88 / 1;
+            align-self: center;
+        }
+
+        .research-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .course-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .course-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .course-meta {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .course-description {
+            color: var(--color-text);
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+
+        .course-topics {
+            list-style-position: outside;
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .course-topics li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+            padding-left: 0.5rem;
+        }
+
+        .topic-pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-left: 0.5rem;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            text-decoration: none;
+            border: 1px solid var(--color-accent);
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .topic-pdf-link svg {
+            flex-shrink: 0;
+        }
+
+        .topic-pdf-link:hover {
+            background-color: var(--color-accent);
+            color: white;
+        }
+
+        .course-topics-toggle {
+            margin-bottom: 1.5rem;
+        }
+
+        .topics-toggle-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(199, 82, 42, 0.05);
+            border: 1px solid rgba(199, 82, 42, 0.2);
+            border-radius: 6px;
+            padding: 0.875rem 1.25rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+
+        .topics-toggle-btn:hover {
+            background: rgba(199, 82, 42, 0.1);
+            border-color: rgba(199, 82, 42, 0.3);
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+            color: var(--color-accent);
+        }
+
+        .topics-toggle-btn.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .course-topics-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .course-topics-content.open {
+            max-height: 1000px;
+            margin-top: 1rem;
+        }
+
+        .course-link {
+            display: inline-block;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .course-link:hover {
+            border-bottom-color: var(--color-accent);
+            padding-left: 4px;
+        }
+
+        .research-area {
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+
+        .research-area h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .research-area p {
+            color: var(--color-text);
+            line-height: 1.8;
+        }
+
+        footer {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: calc(var(--spacing-unit) * 3) var(--spacing-unit);
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        .scholar-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.75rem 2rem;
+            background: var(--color-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .scholar-link:hover {
+            background: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(199, 82, 42, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .profile-photo {
+                width: 200px;
+                height: 200px;
+                align-self: center;
+            }
+
+            h1 {
+                font-size: 3rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .social-links {
+                margin-top: 0.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+
+            .publication {
+                padding-left: 1rem;
+            }
+
+            .course-card {
+                padding: var(--spacing-unit);
+            }
+
+            .course-header-with-image {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            #research .course-header-with-image {
+                gap: 1.5rem;
+            }
+
+            .course-image {
+                width: 100%;
+                height: 180px;
+                align-self: center;
+            }
+
+            .research-image.convergence-image {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .research-image.mechanism-image {
+                width: 100%;
+                max-width: 360px;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: var(--color-accent);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        .show-picture-btn {
+            margin-left: 0.5rem;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            background: transparent;
+            border: 1px solid var(--color-accent);
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+
+        .show-picture-btn:hover {
+            background-color: var(--color-accent);
+            color: white;
+        }
+
+        .toggle-picture {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            margin-top: 0;
+        }
+
+        .toggle-picture.open {
+            max-height: 600px;
+            margin-top: 1rem;
+        }
+
+        .toggle-picture img {
+            max-width: 70%;
+            height: auto;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;  /* Centers the image */
+        }
+        .course-topics-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .course-topics-content.open {
+            max-height: 2000px;  /* Increased from 1000px */
+            margin-top: 1rem;
+            overflow: visible;  /* Add this line */
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <header>
+        <h1>
+            Ioannis Anagnostides
+            <div class="social-links">
+                <a href="https://scholar.google.com/citations?user=QVwDo_sAAAAJ&hl=en" 
+                   class="social-link" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   title="Google Scholar">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/ioannis-anagnostides-75a025201/" 
+                   class="social-link" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   title="LinkedIn">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="mailto:ianagnos@cs.cmu.edu" 
+                   class="social-link" 
+                   title="Email">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+            </div>
+        </h1>
+        <div class="title">PhD Student • Carnegie Mellon University</div>
+        
+        <div class="header-content">
+            <div class="intro-text">
+                <p class="intro">
+                    Hi! I'm Ioannis (pronounced <em>ee-oh-Á-nees</em>). I'm a PhD student at CMU advised by 
+                    <a href="https://www.cs.cmu.edu/~sandholm/" target="_blank" rel="noopener noreferrer">Tuomas Sandholm</a>. 
+                    My research spans theoretical computer science, game theory, optimization, and machine learning.
+                </p>
+                <p class="intro">
+                    I completed my undergraduate degree in electrical and computer engineering at the National Technical University of Athens, where I was lucky to be advised by 
+                    <a href="https://www.softlab.ntua.gr/~fotakis/" target="_blank" rel="noopener noreferrer">Dimitris Fotakis</a>. 
+                    I've previously interned at the Max Planck Institute with 
+                    <a href="https://www.mit.edu/~tgoule/" target="_blank" rel="noopener noreferrer">Themis Gouleakis</a> and 
+                    <a href="https://sites.google.com/view/christoph-lenzen" target="_blank" rel="noopener noreferrer">Christoph Lenzen</a>; 
+                    Meta AI Research with 
+                    <a href="https://www.mit.edu/~gfarina/" target="_blank" rel="noopener noreferrer">Gabriele Farina</a>; 
+                    Google DeepMind with 
+                    <a href="https://georgiospiliouras.com/" target="_blank" rel="noopener noreferrer">Georgios Piliouras</a>; 
+                    and Google Research with
+                    <a href="https://cvliaw.github.io/" target="_blank" rel="noopener noreferrer">Christopher Liaw</a>. I've also visited <a href="https://paolopenna.com/" target="_blank" rel="noopener noreferrer">Paolo Penna</a> at ETH Zürich
+                    and <a href="https://panageas.github.io/" target="_blank" rel="noopener noreferrer">Ioannis Panageas</a> at UC Irvine.
+                </p>
+                <p class="intro">
+                    Outside of research, I love reading books of all sorts, learning languages, playing guitar and piano, and outdoor activities&mdash;mostly running and biking.
+                </p>
+                <p class="intro"><strong>I'm on the academic job market for 2026&ndash;2027! I'd be happy to connect and talk about research!</strong></p>
+            </div>
+            <div class="profile-photo">
+                <img src="img/new_ioannis.jpg" alt="Ioannis Anagnostides"/>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#teaching">Teaching</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#service">Service</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="research">
+            <h2>Research overview and selected papers</h2>
+
+            <p>My research develops theoretically principled solutions to algorithmic problems spanning economics and machine learning, drawing on techniques from computer science. 
+               I'm driven by questions that advance fundamental understanding and have clear pathways to real-world applications.
+            </p>
+            <p>
+                Specifically, my research explores how algorithms can make better decisions in dynamic, online environments. 
+                The key challenge stems from not knowing what the future will look like. This is especially so in the presence of multiple agents, each with their own goals that may align or conflict with our own.
+                Below, I outline the central themes of my work.
+            </p>
+            
+            <div class="research-area">
+                <div class="course-header-with-image">
+                    <div class="course-header-text">
+                        <h3>Algorithmic aspects of no-regret learning in games</h3>
+                        <p>
+                            <i>Self-play</i>&mdash;whereby an agent learns by playing against itself over a sequence of rounds&mdash;has been instrumental in landmark AI breakthroughs, 
+                            from mastering poker to defeating world champions at chess and Go. Learning in complex multiagent environments also features prominently in autobidding systems,
+                            a multi-billion-dollar industry. Performance in such settings is measured by the fundamental notion of <i>regret</i>.
+                        </p>
+                        
+                        <p style="margin-left: 1.5em; font-style: italic; margin-top: 0.5em; margin-bottom: 1em;">
+                            <strong>Basic question:</strong> How many rounds are needed for players to have low regret?
+                        </p>
+
+                        <p>Our work has provided near-optimal guarantees for this problem.</p>
+                    </div>
+                    <div class="research-image">
+                        <img src="img/lowregret.png" alt="No-regret learning visualization">
+                    </div>
+                </div>
+                
+                <h4>Algorithmic results</h4>
+                <ul style="margin-left: 2em;">
+                    <li>
+                        First near-optimal guarantees for <i>swap regret</i> in general-sum multi-player games (<a href="https://arxiv.org/abs/2111.06008" target="_blank">STOC 2022</a>). 
+                        Swap regret regret is a formidable performance benchmark associated with <i>correlated equilibria</i>, a fundamental solution concept in economics.
+                    </li>
+                    <li>
+                        A powerful framework for obtaining logarithmic swap regret in multi-player games (<a href="https://arxiv.org/abs/2204.11417" target="_blank">NeurIPS 2022</a>, oral).
+                        We were able to extend this framework to general convex games (<a href="https://arxiv.org/abs/2206.08742" target="_blank">NeurIPS 2022</a>), where players can have complex strategies, as well as sequential games
+                        with imperfect information, also known as extensive-form games (<a href="https://arxiv.org/abs/2202.05446" target="_blank">EC 2022</a> and <a href="https://arxiv.org/abs/2208.09747" target="_blank">ICML 2023</a>).
+                    </li>
+                    <li>
+                        Efficient online learning algorithms for the best achievable notion of <i>&Phi;-regret</i> (<a href="https://arxiv.org/abs/2502.18582" target="_blank">EC 2025</a>).
+                        Also check out our <a href="https://ec26-phi-regret-tutorial.github.io/" target="_blank" rel="noopener noreferrer">EC 2026 tutorial</a> on &Phi;-regret!
+                    </li>
+                    <li>
+                        A simple computationally efficient algorithm with optimal linear swap regret (<a href="https://arxiv.org/abs/2602.06264" target="_blank">COLT 2026</a>).
+                    </li>
+                    <li>
+                        A class of learning algorithms can attain an <i>infinite rate of convergence</i> in general-sum games (<a href="https://arxiv.org/abs/2203.12074" target="_blank">NeurIPS 2022</a>). 
+                        <button class="show-picture-btn" onclick="togglePicture('convergencePic')">Show picture</button>
+                        <div class="toggle-picture" id="convergencePic">
+                            <img src="img/infinite_rate.png" alt="Convergence visualization">
+                        </div>
+                    </li>
+                </ul>
+                
+                <h4>Complexity lower bounds</h4>
+                <ul style="margin-left: 2em;">
+                    <li>
+                        First lower bounds for <i>self-play</i> in extensive-form games, establishing a super-polynomial separation
+                        vis-à-vis normal-form games (<a href="https://arxiv.org/abs/2311.14869" target="_blank">ITCS 2024</a>). This paper also shows the first lower bounds for seminal algorithms such as optimistic hedge in self-play.
+                    </li>
+                    <li>
+                        Sum-of-squares lower bounds for self-play in normal-form games and tight lower bounds for no-regret learning with non-trivial <i>welfare</i> guarantees (<a href="https://dl.acm.org/doi/10.1145/3717823.3718250" target="_blank">STOC 2025</a>).
+                    </li>
+                </ul>
+            </div>
+
+            <div class="research-area">
+                <div class="course-header-with-image">
+                    <div class="course-header-text">
+                        <h3>Convergence of learning dynamics in games and interplay with optimization</h3>
+                        <p>
+                            The convergence of no-regret dynamics in multiagent settings is a major question 
+                            with diverse applications ranging from reinforcement learning to
+                            supervised learning&mdash;adversarial training is a prime example&mdash;and generative models such as GANs.
+                            It turns out that classic results from the single-agent setting often fail to transfer in the presence of multiple players. For example, 
+                            gradient descent&mdash;the workhorse of modern machine learning&mdash;does not converge even in zero-sum games!
+                        </p>
+
+                        <p style="margin-left: 1.5em; font-style: italic; margin-top: 0.5em; margin-bottom: 1em;">
+                            <strong>Basic questions:</strong> When do no-regret dynamics converge? If they converge, how fast do they do so? If not, what can be said about their long-term behavior?
+                        </p>
+
+                        <p>Our work has provided powerful new tools and results addressing these questions.</p>
+                    </div>
+
+                    
+
+                    <div class="research-image convergence-image">
+                        <img src="img/spiral.png" alt="Convergence">
+                    </div>
+                </div>
+                
+                <ul style="margin-left: 2em;">
+                    <li>
+                        A framework for characterizing the convergence of a broad class of no-regret dynamics in multi-player games (<a href="https://arxiv.org/abs/2203.12056" target="_blank">ICML 2022</a>).
+                        This paper also shows that when such algorithms fail to converge, they yield <i>improved</i> social welfare guarantees!
+                    </li>
+                    <li>
+                        Convergence of regret matching(+) in constrained optimization and potential games (<a href="https://arxiv.org/abs/2510.17067" target="_blank">ICLR 2026</a>). 
+                        This paper shows for the first time that regret matching+ is a sound first-order optimizer, whereas regret matching is exponentially slow.
+                        The regret matching family has been instrumental in AI breakthroughs in zero-sum games, but its behavior was a mystery beyond. 
+                        <button class="show-picture-btn" onclick="togglePicture('rmPic')">Show picture</button>
+                        <div class="toggle-picture" id="rmPic">
+                        <img src="img/RM-vs-RM+.png" alt="RM vs RM+">
+                        </div>
+                    </li>
+                    <li>
+                        Scalable first-order methods converge exponentially fast in zero-sum games <i>without</i> the condition number in the smoothed analysis setting (<a href="https://arxiv.org/abs/2410.21636" target="_blank">NeurIPS 2024</a>).
+                        In other words, such algorithms should perform well beyond pathological instances.
+                    </li>
+                    <li>
+                        Convergence in <i>time-varying games</i> (<a href="https://arxiv.org/abs/2301.11241" target="_blank">NeurIPS 2023</a>) and the <i>meta-learning in games</i> framework (<a href="https://arxiv.org/abs/2209.14110" target="_blank">ICLR 2023</a>).
+                        Part of the motivation for this work stems from the ubiquitous setting in which many similar games ought to be solved. 
+                        Another application is when a principle dynamically shapes a game via payments (as in mechanism design) to steer to desired equilibria (<a href="https://arxiv.org/abs/2306.05221" target="_blank">EC 2024</a>).
+                    </li>
+                    <li>
+                        Autobidding dynamics can exhibit formally chaotic behavior even in simple second-price auctions (<a href="https://arxiv.org/abs/2602.09118" target="_blank">EC 2026</a>).
+                        <button class="show-picture-btn" onclick="togglePicture('autobiddingPic')">Show picture</button>
+                        <div class="toggle-picture" id="autobiddingPic">
+                            <img src="img/Chua_attractor.png" alt="Chua attractor illustrating chaotic dynamics">
+                        </div>
+                    </li>
+                </ul>
+                <h4>Brigdes between game theory and optimization</h4>
+                
+                The contributions highlighted above leverage techniques from optimization to shed light on the complex behavior of simple learning algorithms in multiagent problems.
+                Conversely, we have found that there is fertile ground in employing concepts and techniques from game theory
+                to make progress on fundamental problems in optimization. This is exemplified by the following results.
+
+                <ul style="margin-left: 2em;">
+                    <li>
+                        The notion of <i>expected variational inequalities</i>, a tractable solution concept for general optimization problems (<a href="https://arxiv.org/abs/2502.18605" target="_blank">ICML 2025</a>, oral). 
+                        This paper brings ideas from correlated equilibria and no-regret learning to a host of other settings beyond games. Along the way, we were also able to use the optimization viewpoint to uncover intriguing new phenomena even in games.
+                        <button class="show-picture-btn" onclick="togglePicture('EVI')">Show picture</button>
+                        <div class="toggle-picture" id="EVI">
+                            <img src="img/EVIs.png" alt="Expected VIs" style="max-width: 40%;">
+                        </div>
+                    </li>
+                    <li>
+                        The first polynomial-time algorithm for solving variational inequalities under the <i>Minty condition</i> (<a href="https://arxiv.org/abs/2504.03432" target="_blank">FOCS 2026</a>). 
+                        This classic condition generalizes monotonicity (itself a generalization of convexity) and goes back to the 1970s. Our algorithm combines the famous ellipsoid with an <i>optimistic</i> step, 
+                        a technique popularized in the context of no-regret learning in games.
+                        <button class="show-picture-btn" onclick="togglePicture('Optellipsoid')">Show picture</button>
+                        <div class="toggle-picture" id="Optellipsoid">
+                            <img src="img/optellipsoid.png" alt="Optellipsoid" style="max-width: 70%;">
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="research-area">
+                <div class="course-header-with-image">
+                    <div class="course-header-text">
+                    <h3>Complexity of equilibria</h3>
+                    <p>
+                        Understanding the complexity of different equilibrium concepts in games is a central question in algorithmic game theory.
+                        Hardness results cast doubt on the plausibility of the equilibrium notion ("If your laptop cannot find it, neither can the market").
+                        Conversely, operationalizing a solution concept hinges on the development of scalable algorithms for computing it.
+                        The most standard solution concept in noncooperative settings is the Nash equilibrium. While 
+                        a series of celebrated works showed that it's hard to compute one in general games, many important questions surrounding its complexity remain open. 
+                        Other equilibrium concepts that either strengthen or relax the Nash equilibrium, such as correlated equilibria, are also of central importance. 
+                        Equilibria also arise naturally in ubiquitous machine learning frameworks, such as <i>performative prediction</i>.
+                    </p>
+                </div>
+                <div class="research-image">
+                    <img src="img/complexity.png" alt="Complexity">
+                </div>
+            </div>
+
+            <p style="margin-left: 1.5em; font-style: italic; margin-top: 0.5em; margin-bottom: 1em;">
+                <strong>Basic question:</strong> What's the complexity of computing different solution concepts, such as Nash equilibria, in games?
+            </p>
+
+            <p>Our work has made important advances in this line of research.</p>
+                <ul style="margin-left: 2em;">
+                    <li>
+                        A complete characterization of the complexity of Nash equilibria in <i>adversarial team games</i> (<a href="https://arxiv.org/abs/2301.02129" target="_blank">EC 2023</a>, <a href="https://arxiv.org/abs/2502.08519" target="_blank">NeurIPS 2025</a>, spotlight, and <a href="https://arxiv.org/abs/2606.16139" target="_blank">SODA 2027</a>).
+                        These are games that feature both competing and aligning interests, in line with many real-world applications. 
+                        We also gave the first efficient algorithm in the multi-round, multi-state (i.e. Markov) setting (<a href="https://arxiv.org/abs/2208.02204" target="_blank">ICLR 2023</a>, oral). 
+                    </li>
+                    <li>
+                        The computational complexity of performative prediction, connecting this emerging area to a rich body of work in game theory (<a href="https://arxiv.org/abs/2601.20180" target="_blank">ICML 2026</a>).
+                    </li>
+                    <li>
+                        A characterization of the complexity of <i>equilibrium refinements</i> in potential games (<a href="https://arxiv.org/abs/2511.03968" target="_blank">EC 2026</a>).
+                        Our algorithms offer a principled way to improve the quality of equilibria and refine the convergence landscape of gradient descent.
+                        <button class="show-picture-btn" onclick="togglePicture('Refinement')">Show picture</button>
+                        <div class="toggle-picture" id="Refinement">
+                            <img src="img/refinement.png" alt="Refinement" style="max-width: 70%;">
+                        </div>
+                    </li>
+                    <li>
+                        Tight inapproximability for welfare-maximizing autobidding equilibria (<a href="https://arxiv.org/abs/2602.09110" target="_blank">EC 2026</a>).
+                    </li>
+                    <li>
+                        Computing correlated equilibria beyond normal-form games is as hard as computing Nash equilibria, challenging the conventional view in game theory (<a href="https://arxiv.org/abs/2610.28141" target="_blank" rel="noopener noreferrer">arXiv 2026</a>).
+                        <button class="show-picture-btn" onclick="togglePicture('fixedSetsPic')">Show picture</button>
+                        <div class="toggle-picture" id="fixedSetsPic">
+                            <img src="img/fixed_sets.png" alt="Fixed sets illustrated under two vector fields">
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="research-area">
+                <div class="course-header-with-image">
+                    <div class="course-header-text">
+                        <h3>Mechanism design</h3>
+                        <p>
+                            Emerging marketplaces and broader AI ecosystems create new challenges as autonomous agents increasingly exchange data and services.
+                            Typical applications include data licensing agreements, federated learning, and content-creator platforms (such as YouTube and Spotify), where participation cannot be mandated.
+                            A central goal in such highly decentralized settings is to incentive valuable contributions from participants in order to produce high-quality outcomes.
+                            <i>Mechanism design</i> provides a canonical framework for addressing those challenges and designing systems robust to strategic behavior.
+                        </p>
+                        <p style="margin-left: 1.5em; font-style: italic; margin-top: 0.5em; margin-bottom: 1em;">
+                            <strong>Basic question:</strong> How to design mechanisms in decentralized environments that steer agents to collectively good outcomes?
+                        </p>
+                    </div>
+                    <div class="research-image mechanism-image">
+                        <img src="img/mechanism_design.png" alt="Mechanism design for agentic marketplaces">
+                    </div>
+                </div>
+                Our work contributes to understanding what's possible in such increasingly ubiquitous settings.
+                <ul style="margin-left: 2em;">
+                    <li>
+                        Compensation design: a general framework for designing payment rules that incentivize high-quality contributions in decentralized environments (<a href="https://arxiv.org/abs/2607.14438" target="_blank">arXiv 2026</a>).
+                        We found that a practical rule based on marginal contributions has several remarkable properties.
+                    </li>
+                    <li>
+                        In addition to its applicability in decentralized environments, compensation design can be leveraged to design improved mechanisms through a simple unifying framework, making progress on long-standing barriers in this area (<a href="https://arxiv.org/abs/2608.04337" target="_blank">arXiv 2026</a>).
+                    </li>
+                </ul>
+            </div>
+
+            <div class="research-area">
+                <div class="course-header-with-image">
+                    <div class="course-header-text">
+                <h3>Policy optimization for heart transplant allocation</h3>
+                <p>
+                    Heart transplantation is a viable path for patients suffering from advanced heart failure, 
+                    but this lifesaving option is severely limited due to donor shortage.
+                    Although the current allocation policy was recently revised in 2018, a major concern is that it does not adequately take into account pretransplant and post-transplant mortality.
+                    A key challenge is that decisions have to be made online without knowledge about future arrivals. 
+                    There is also significant selection bias in the data with which typical survival models are trained. Moreover, it is essential to align policy optimization with aggregate human values.
+                </p>
+            </div>
+            <div class="research-image">
+                <img src="img/online_matching.png" alt="Online matching for heart transplant allocation">
+            </div>
+            </div>
+
+            <p style="margin-left: 1.5em; font-style: italic; margin-top: 0.5em; margin-bottom: 1em;">
+                <strong>Basic question:</strong> How can we improve the efficiency of the allocation subject to the above challenges?
+            </p>
+                <ul style="margin-left: 2em;">
+                    <li>
+                        We found that the policy currently employed in the US is highly suboptimal in terms of life years gained as it fails to account
+                        for pretransplant and post-transplant mortality (<a href="https://arxiv.org/abs/2512.12497" target="_blank">AHA 2025</a>). 
+                        This paper also develops significantly improved non-myopic policies.
+                    </li>
+                    <li>
+                        Under assumptions validated in the historical UNOS data, we developed a theoretically grounded online policy whose performance closely matches the omniscient one which knows the exact sequence of future arrivals (<a href="https://arxiv.org/abs/2602.04989" target="_blank">ICML 2026</a>).
+                        <button class="show-picture-btn" onclick="togglePicture('coarseningPic')">Show picture</button>
+                        <div class="toggle-picture" id="coarseningPic">
+                            <img src="img/coarsening.png" alt="Coarsening for near-optimal dynamic matching" style="max-width: 35%;">
+                        </div>
+                    </li>
+                    <li>
+                        Our position paper (<a href="https://arxiv.org/abs/2602.04990" target="_blank">ICML 2026</a>, spotlight) extensively documents that there are several manipulability issues that could undermine the efficiency of the allocation system, calling for the use of mechanism design to develop more robust policies.
+                        See my <a href="https://www.cs.cmu.edu/~csd-phd-blog/2026/incentives-heartallocation/" target="_blank" rel="noopener noreferrer">blog post</a> for a more accessible overview.
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="research-area">
+                <div class="course-topics-toggle">
+                    <button class="topics-toggle-btn" onclick="toggleEarlierResearch()">
+                        <span>Earlier research</span>
+                        <svg class="toggle-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="course-topics-content" id="earlierResearch">
+                        <div style="margin-top: 1.5rem;">
+                            <h4>Computational social choice</h4>
+                            <p style="margin-bottom: 1rem;">
+                                Social choice theory studies how to aggregate individual preferences into collective decisions. 
+                                My research in this area centered on <i>metric distortion</i>, a framework which quantifies the 
+                                performance of different voting rules in the presence of limited information concerning voter preferences.
+                                Think of a referendum: a voter can choose either "yes" or "no," but is unable to indicate how strongly they feel through the ballot;
+                                that is, one cannot distinguish between an indifferent voter and one who is vehemently in favor of one choice.
+                                This problem of "distortion" gets significantly more complex when there are multiple alternatives to choose from.
+                            </p>
+                            <p>Our research has contributed the following to this line of work.</p>
+                            <ul style="margin-left: 2em; margin-bottom: 2rem;">
+                                <li>
+                                    Design and analysis of voting rules under various types of limited information (<a href="https://arxiv.org/abs/2107.02489" target="_blank">JAIR 2022</a>).
+                                    Check out the paper if you are curious about how the Eurovision Song Contest or Formula 1 would rank under the theoretically optimal voting rule! 
+                                    <button class="show-picture-btn" onclick="togglePicture('DR')">Show picture</button>
+                                    <div class="toggle-picture" id="DR">
+                                        <img src="img/DR.png" alt="Voting rule" style="max-width: 50%;">
+                                    </div>
+                                </li>
+                                <li>
+                                    A characterization of the performance of STV, a widely popular voting rule in practice (<a href="https://arxiv.org/pdf/2109.02184" target="_blank">AAAI 2022</a>).
+                                    This paper tightly connects STV to the intrinsic dimensionality of the space of preferences; for instance, the caricature of "left" and "right" 
+                                    in the political spectrum can be thought of as a special case.
+                                    <button class="show-picture-btn" onclick="togglePicture('STV')">Show picture</button>
+                                    <div class="toggle-picture" id="STV">
+                                        <img src="img/STV.png" alt="STV" style="max-width: 50%;">
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <h4>Distributed algorithms</h4>
+                            <p style="margin-bottom: 1rem;">
+                                Distributed computing studies how to design fast algorithms for networks of processors 
+                                that must coordinate to solve a common task with limited communication. Different models exist
+                                based on how information is exchanged. One extreme is when only adjacent nodes can communicate,
+                                but without any bandwidth constraints. Conversely, other models allow global communication but with severe bandwidth constraints.
+                                The relevance of each model depends on the application at hand.
+                            </p>
+                            <p>
+                                Our work has contributed faster and often near-optimal algorithms for fundamental problems.
+                            </p>
+                            <ul style="margin-left: 2em; margin-bottom: 2rem;">
+                                <li>
+                                    Algorithms and lower bounds in the hybrid model, which combines different communication modes in line with many practical scenarios
+                                    (<a href="https://arxiv.org/abs/2108.01740" target="_blank">DISC 2021</a>).
+                                </li>
+                                <li>
+                                    A <i>universally optimal</i> distributed algorithm for solving Laplacian systems, a problem at the heart of many breakthroughs in computer science (<a href="https://arxiv.org/abs/2109.05151" target="_blank">DISC 2022</a>; extended abstract at PODC 2022, and invited to the journal Distributed Computing). 
+                                    This means that our algorithm is essentially optimal for <i>any</i> possible network topology.
+                                </li>
+                            </ul>
+
+                            <h4>Learning theory</h4>
+                            <p style="margin-bottom: 1rem;">
+                                Learning theory provides the mathematical foundations underpinning machine learning. A pervasive challenge in modern applications is noisy data:
+                                machine learning algorithms are often trained on imperfect data on account of systematic biases or even adversarial corruptions.
+                                A central question thus is how to design algorithms robust to different types of noise.
+                            </p>
+                            <ul style="margin-left: 2em; margin-bottom: 2rem;">
+                                <li>
+                                    Noise-robust algorithms through the framework of statistical queries for a broad class of challenging noise models
+                                    (<a href="https://arxiv.org/abs/2010.09106" target="_blank">AISTATS 2021</a>). This includes the first efficient algorithms for the Tsybakov noise model.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="teaching">
+            <h2>Teaching</h2>
+            
+            <div class="course-card">
+                <div class="course-header-with-image">
+                    <div class="course-header-text">
+                        <div class="course-number">CS 15-888</div>
+                        <div class="course-title">Computational Game Solving</div>
+                        <div class="course-meta">
+                            Fall 2025 &amp; Fall 2026 • Co-designed and co-taught with Prof. Tuomas Sandholm
+                        </div>
+                    </div>
+                    <div class="course-image">
+                        <img src="img/poker.avif" alt="Poker cards and chips">
+                    </div>
+                </div>
+                <div class="course-description">
+                    A graduate-level course focusing on multi-step imperfect-information games, covering the fundamentals 
+                    and state-of-the-art methods for solving complex strategic interactions. Such games introduce additional challenges 
+                    beyond perfect-information games like chess and Go, such as signaling, deception or bluffing, and understanding deception by others. 
+                    The course covers many exciting applications, such as poker, team games, and automated mechanism design.
+                </div>
+                <div class="course-topics-toggle">
+                    <button class="topics-toggle-btn" onclick="toggleTopics()">
+                        <span>Indicative course topics and lecture notes</span>
+                        <svg class="toggle-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="course-topics-content" id="courseTopics">
+                        <ul class="course-topics">
+                            <li>LP duality and minimax theorem. Iterative methods and regret minimization.<a href="lecture_notes-cmu15888/L4.pdf" class="topic-pdf-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> PDF</a></li>
+                            <li>Extensive-form games. Kuhn's theorem. Counterfactual regret minimization and regret circuits.<a href="lecture_notes-cmu15888/L5.pdf" class="topic-pdf-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> PDF</a></li>
+                            <li>Learning in general-sum games: correlated equilibria and Φ-regret. The GGM framework. <a href="lecture_notes-cmu15888/L6.pdf" class="topic-pdf-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> PDF</a></li>
+                            <li>Swap regret over nonlinear deviations. Expected fixed points. Ellipsoid against hope. <a href="lecture_notes-cmu15888/L7.pdf" class="topic-pdf-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> PDF</a></li>
+                            <li>Faster no-regret learning dynamics and last-iterate convergence using optimism. <a href="lecture_notes-cmu15888/L8.pdf" class="topic-pdf-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> PDF</a></li>
+                            <li>Deep learning in game solving: Monte Carlo CFR, Deep CFR, ESCHER.<a href="lecture_notes-cmu15888/L17.pdf" class="topic-pdf-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> PDF</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="https://www.cs.cmu.edu/~sandholm/cs15-888F25/" 
+                   class="course-link" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    View Course Website →
+                </a>
+            </div>
+        </section>
+
+        <section id="publications">
+            <h2>Publications</h2>
+            <p><em>* Equal contribution. (α-β) Authors listed alphabetically.</em></p>
+
+            <div class="publication">
+                <div class="publication-title">Follow the Regularized Leader Does Not Converge in Constrained Optimization</div>
+                <div class="publication-details">
+                    <span class="publication-venue">NeurIPS 2026, oral</span>
+                    <a href="https://arxiv.org/abs/2610.35004" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides*, I Panageas, N Patris*, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">What You Earn from What You Learn: Characterization and Complexity of the Value of Information</div>
+                <div class="publication-details">
+                    <span class="publication-venue">WINE 2026, best student paper award</span>
+                    <a href="https://arxiv.org/abs/2610.19488" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">RE Berker*, I Anagnostides*, E Tewolde, BH Zhang, T Sandholm, V Conitzer</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Fundamental Impossibility Results in AI Safety: Trading Off between Desiderata</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2610.27373" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Mattsson, RE Berker, E Tewolde, I Anagnostides, K Fragkia, X Liu, A Heckett, J Liu, E Hartman, V Kovařík, S Neth, MF Balcan, T Sandholm, V Conitzer</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Fixed Sets and the Hardness of Computing Correlated Equilibria</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2610.28141" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, C Daskalakis, G Farina, N Golowich, T Sandholm, BH Zhang (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">The Complexity of Nash Equilibrium in Network Congestion and Coordination Games</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2609.33225" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, I Panageas, J Yan (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Normal-Form Correlation in Markov Games</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2610.03621" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, C Daskalakis, G Farina, N Golowich, T Sandholm, BH Zhang (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Algorithmic Collusion and the Complexity of Information-Value-Free Equilibria</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2609.22757" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, W Zheng (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">From Compensation Design to Budget-Feasible Mechanisms: A Constant Approximation for Subadditive Valuations</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2608.04337" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, K Bhawalkar, C Liaw, A Mehta, G Velegkas, W Zheng (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Compensation Design</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2607.14438" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, K Bhawalkar, C Liaw, A Mehta, RP Leme, Y Teng, G Velegkas, W Zheng (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">The Computational Complexity of Team Zero-Sum Games</div>
+                <div class="publication-details">
+                    <span class="publication-venue">SODA 2027</span>
+                    <a href="https://arxiv.org/abs/2606.16139" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, I Panageas, T Sandholm, J Yan (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Aligning Data-Driven Predictors with Allocation: A Decision-Focused Approach to Survival Analysis</div>
+                <div class="publication-details">
+                    <span class="publication-venue">AHA 2026</span>
+                    <a href="https://arxiv.org/abs/2606.02671" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Zilberstein, I Anagnostides, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">On the Complexity of Correlated Equilibria Beyond Normal-Form Games</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2605.17665" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, C Daskalakis, G Farina, N Golowich, T Sandholm, BH Zhang (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">The Complexity of Proper Equilibrium in Extensive-Form and Polytope Games</div>
+                <div class="publication-details">
+                    <span class="publication-venue">EC 2026</span>
+                    <a href="https://arxiv.org/abs/2602.10096" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">BH Zhang, I Anagnostides, K Fragkia, MF Balcan, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Chaos in Autobidding Auctions</div>
+                <div class="publication-details">
+                    <span class="publication-venue">EC 2026</span>
+                    <a href="https://arxiv.org/abs/2602.09118" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, I Gemp, G Piliouras, K Spendlove</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Tight Inapproximability for Welfare-Maximizing Autobidding Equilibria</div>
+                <div class="publication-details">
+                    <span class="publication-venue">EC 2026</span>
+                    <a href="https://arxiv.org/abs/2602.09110" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, I Gemp, G Piliouras, K Spendlove</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Learning Potentials for Dynamic Matching and Application to Heart Transplantation</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2602.08878" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Zilberstein, I Anagnostides, ZW Sollie, A Kilic, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Swap Regret Minimization Through Response-Based Approachability</div>
+                <div class="publication-details">
+                    <span class="publication-venue">COLT 2026</span>
+                    <a href="https://arxiv.org/abs/2602.06264" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, G Farina, M Fishelson, H Luo, J Schneider (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Near-Optimal Dynamic Matching via Coarsening with Application to Heart Transplantation</div>
+                <div class="publication-details">
+                    <span class="publication-venue">ICML 2026</span>
+                    <a href="https://arxiv.org/abs/2602.04989" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Zilberstein*, I Anagnostides*, ZW Sollie, A Kilic, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Position: Machine Learning for Heart Transplant Allocation Policy Optimization Should Account for Incentives</div>
+                <div class="publication-details">
+                    <span class="publication-venue">ICML 2026, position paper spotlight</span>
+                    <a href="https://arxiv.org/abs/2602.04990" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides*, I Zilberstein*, ZW Sollie, A Kilic, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">(Doubly) Exponential Lower Bounds for Follow the Regularized Leader in Potential Games</div>
+                <div class="publication-details">
+                    <span class="publication-venue">ICML 2026, spotlight</span>
+                    <a href="https://arxiv.org/abs/2601.23248" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides*, I Panageas, N Patris*, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">On the Computational Complexity of Performative Prediction</div>
+                <div class="publication-details">
+                    <span class="publication-venue">ICML 2026</span>
+                    <a href="https://arxiv.org/abs/2601.20180" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides*, R Chauhan, I Panageas, T Sandholm, J Yan*</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">The Complexity of Equilibrium Refinements in Potential Games</div>
+                <div class="publication-details">
+                    <span class="publication-venue">EC 2026</span>
+                    <a href="https://arxiv.org/abs/2511.03968" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, MF Balcan, K Fragkia, T Sandholm, E Tewolde, BH Zhang (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Scale-Invariant Regret Matching and Online Learning with Optimal Convergence: Bridging Theory and Practice in Zero-Sum Games</div>
+                <div class="publication-details">
+                    <span class="publication-venue">EC 2026</span>
+                    <a href="https://arxiv.org/abs/2510.04407" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">BH Zhang, I Anagnostides, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Convergence of Regret Matching in Potential Games and Constrained Optimization</div>
+                <div class="publication-details">
+                    <span class="publication-venue">ICLR 2026</span>
+                    <a href="https://arxiv.org/abs/2510.17067" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, E Tewolde, BH Zhang, I Panageas, V Conitzer, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Decision Making under Imperfect Recall: Algorithms and Benchmarks</div>
+                <div class="publication-details">
+                    <a href="https://arxiv.org/abs/2602.15252" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">E Tewolde, BH Zhang, I Anagnostides, T Sandholm, V Conitzer</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Policy Optimization for Dynamic Heart Transplant Allocation</div>
+                <div class="publication-details">
+                    <span class="publication-venue">AHA 2025</span>
+                    <a href="https://arxiv.org/abs/2512.12497" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, ZW Sollie, A Kilic, T Sandholm</div>
+            </div>
+
+
+            <div class="publication">
+                <div class="publication-title">A Polynomial-Time Algorithm for Variational Inequalities under the Minty Condition</div>
+                <div class="publication-details">
+                    <span class="publication-venue">FOCS 2026</span>
+                    <a href="https://arxiv.org/abs/2504.03432" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, G Farina, T Sandholm, BH Zhang (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">The Complexity of Symmetric Equilibria in Min-Max Optimization and Team Zero-Sum Games</div>
+                <div class="publication-details">
+                    <span class="publication-venue">NeurIPS 2025, spotlight</span>
+                    <a href="https://arxiv.org/abs/2502.08519" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, I Panageas, T Sandholm, J Yan (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Learning and Computation of Φ-Equilibria at the Frontier of Tractability</div>
+                <div class="publication-details">
+                    <span class="publication-venue">EC 2025</span>
+                    <a href="https://arxiv.org/abs/2502.18582" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">BH Zhang*, I Anagnostides*, E Tewolde, RE Berker, G Farina, V Conitzer, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Expected Variational Inequalities</div>
+                <div class="publication-details">
+                    <span class="publication-venue">ICML 2025, oral</span>
+                    <a href="https://arxiv.org/abs/2502.18605" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">BH Zhang*, I Anagnostides*, E Tewolde, RE Berker, G Farina, V Conitzer, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Computational Lower Bounds for No-Regret Learning in Normal-Form Games</div>
+                <div class="publication-details">
+                    <span class="publication-venue">STOC 2025</span>
+                    <a href="https://dl.acm.org/doi/pdf/10.1145/3717823.3718250" class="paper-link" target="_blank" rel="noopener noreferrer">ACM →</a>
+                    <a href="https://arxiv.org/abs/2411.01721" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, A Kalavasis, T Sandholm (α-β)</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Barriers to Welfare Maximization with No-Regret Learning</div>
+                <div class="publication-details">
+                    <span class="publication-venue">Merged with the above for STOC 2025</span>
+                    <a href="https://arxiv.org/abs/2411.01720" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, A Kalavasis, T Sandholm (α-β)</div>
+            </div>
+            
+            <div class="publication">
+                <div class="publication-title">The Value of Recall in Extensive-Form Games</div>
+                <div class="publication-details"> <span class="publication-venue">AAAI 2025, oral</span>
+                    <a href="https://arxiv.org/abs/2412.19659" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">RE Berker, E Tewolde, I Anagnostides, T Sandholm, V Conitzer</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Convergence of log(1/ε) for Gradient-Based Algorithms in Zero-Sum Games without the Condition Number: A Smoothed Analysis</div>
+                <div class="publication-details">
+                    <span class="publication-venue">NeurIPS 2024</span>
+                    <a href="https://arxiv.org/abs/2410.21636" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, T Sandholm</div>
+            </div>
+
+            <div class="publication">
+                <div class="publication-title">Efficient Φ-Regret Minimization with Low-Degree Swap Deviations in Extensive-Form Games</div>
+                <div class="publication-details">
+                    <span class="publication-venue">NeurIPS 2024</span>
+                    <a href="https://arxiv.org/abs/2402.09670" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">BH Zhang, I Anagnostides, G Farina, T Sandholm</div>
+            </div>
+                
+            <div class="publication">
+                <div class="publication-title">Optimistic Policy Gradient in Multi-Player Markov Games with a Single Controller: Convergence beyond the Minty Property</div>
+                <div class="publication-details">
+                    <span class="publication-venue">AAAI 2024</span>
+                    <a href="https://arxiv.org/abs/2312.12067" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                </div>
+                <div class="publication-authors">I Anagnostides, I Panageas, G Farina, T Sandholm</div>
+            </div>
+                
+                <div class="publication">
+                    <div class="publication-title">On the Complexity of Computing Sparse Equilibria and Lower Bounds for No-Regret Learning in Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">ITCS 2024</span>
+                        <a href="https://arxiv.org/abs/2311.14869" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, A Kalavasis, T Sandholm, M Zampetakis (α-β)</div>
+                </div>
+                
+                <div class="publication">
+                    <div class="publication-title">Steering No-Regret Learners to a Desired Equilibrium</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">EC 2024</span>
+                        <a href="https://arxiv.org/abs/2306.05221" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">BH Zhang*, G Farina*, I Anagnostides, F Cacciamani, SM McAleer, AA Haupt, A Celli, N Gatti, V Conitzer, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">On the Interplay between Social Welfare and Tractability of Equilibria</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">NeurIPS 2023</span>
+                        <a href="https://arxiv.org/abs/2310.16976" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">On the Convergence of No-Regret Learning Dynamics in Time-Varying Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">NeurIPS 2023</span>
+                        <a href="https://arxiv.org/abs/2301.11241" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, I Panageas, G Farina, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Computing Optimal Equilibria and Mechanisms via Learning in Zero-Sum Extensive-Form Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">NeurIPS 2023</span>
+                        <a href="https://arxiv.org/abs/2306.05216" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">BH Zhang*, G Farina*, I Anagnostides, F Cacciamani, SM McAleer, AA Haupt, A Celli, N Gatti, V Conitzer, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Near-Optimal Φ-Regret Learning in Extensive-Form Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">ICML 2023</span>
+                        <a href="https://arxiv.org/abs/2208.09747" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, G Farina, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Meta-Learning in Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">ICLR 2023</span>
+                        <a href="https://arxiv.org/abs/2209.14110" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">K Harris*, I Anagnostides*, G Farina, M Khodak, ZS Wu, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Efficiently Computing Nash Equilibria in Adversarial Team Markov Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">ICLR 2023, oral</span>
+                        <a href="https://arxiv.org/abs/2208.02204" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">F Kalogiannis, I Anagnostides, I Panageas, EV Vlatakis-Gkaragkounis, V Chatziafratis, S Stavroulakis</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Algorithms and Complexity for Computing Nash Equilibria in Adversarial Team Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">Games and Economic Behavior; preliminary version at EC 2023</span>
+                        <a href="https://arxiv.org/abs/2301.02129" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, F Kalogiannis, I Panageas, EV Vlatakis-Gkaragkounis, S McAleer (α-β)</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Near-Optimal No-Regret Learning Dynamics for General Convex Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">NeurIPS 2022</span>
+                        <a href="https://arxiv.org/abs/2206.08742" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">G Farina*, I Anagnostides*, H Luo, CW Lee, C Kroer, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Uncoupled Learning Dynamics with O(log T) Swap Regret in Multiplayer Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">NeurIPS 2022, oral</span>
+                        <a href="https://arxiv.org/abs/2204.11417" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, G Farina, C Kroer, CW Lee, H Luo, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Almost Universally Optimal Distributed Laplacian Solvers via Low-Congestion Shortcuts</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">DISC 2022; extended abstract at PODC 2022, invited to the journal Distributed Computing</span>
+                        <a href="https://arxiv.org/abs/2109.05151" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, C Lenzen, B Haeupler, G Zuzic, T Gouleakis (randomized order)</div>
+                </div>   
+
+                <div class="publication">
+                    <div class="publication-title">Optimistic Mirror Descent Either Converges to Nash or to Strong Coarse Correlated Equilibria in Bimatrix Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">NeurIPS 2022</span>
+                        <a href="https://arxiv.org/abs/2203.12074" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, G Farina, I Panageas, T Sandholm</div>
+                </div>
+                
+                <div class="publication">
+                    <div class="publication-title">On Last-Iterate Convergence Beyond Zero-Sum Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">ICML 2022</span>
+                        <a href="https://arxiv.org/abs/2203.12056" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, I Panageas, G Farina, T Sandholm</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Near-Optimal No-Regret Learning for Correlated Equilibria in Multi-Player General-Sum Games</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">STOC 2022</span>
+                        <a href="https://arxiv.org/abs/2111.06008" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, C Daskalakis, G Farina, M Fishelson, N Golowich, T Sandholm (α-β)</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Faster No-Regret Learning Dynamics for Extensive-Form Correlated and Coarse Correlated Equilibria</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">EC 2022</span>
+                        <a href="https://arxiv.org/abs/2202.05446" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, G Farina, C Kroer, A Celli, T Sandholm</div>
+                </div>
+                
+                <div class="publication">
+                    <div class="publication-title">Dimensionality and Coordination in Voting: The Distortion of STV</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">AAAI 2022</span>
+                        <a href="https://arxiv.org/abs/2109.02184" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, D Fotakis, P Patsilinakos (α-β)</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Frequency-Domain Representation of First-Order Methods: A Simple and Robust Framework of Analysis</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">SOSA 2022</span>
+                        <a href="https://arxiv.org/abs/2109.04603" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, I Panageas</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Deterministic Distributed Algorithms and Lower Bounds in the Hybrid Model</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">DISC 2021</span>
+                        <a href="https://arxiv.org/abs/2108.01740" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, T Gouleakis (α-β)</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Metric-Distortion Bounds under Limited Information</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">Journal of Artificial Intelligence Research (JAIR) 2022; preliminary version at SAGT 2021</span>
+                        <a href="https://arxiv.org/abs/2107.02489" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, D Fotakis, P Patsilinakos (α-β)</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Robust Learning under Strong Noise via SQs</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">AISTATS 2021</span>
+                        <a href="https://arxiv.org/abs/2010.09106" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, T Gouleakis, A Marashian (α-β)</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">A Robust Framework for Analyzing Gradient-Based Dynamics in Bilinear Games</div>
+                    <div class="publication-details">
+                        <a href="https://arxiv.org/abs/2010.03211" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, P Penna</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Solving Zero-Sum Games through Alternating Projections</div>
+                    <div class="publication-details">
+                        <a href="https://arxiv.org/abs/2010.00109" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, P Penna</div>
+                </div>
+                
+                <div class="publication">
+                    <div class="publication-title">Asymptotically Optimal Communication in Simple Mechanisms</div>
+                    <div class="publication-details">
+                        <span class="publication-venue">Theory of Computing Systems; preliminary version at SAGT 2020</span>
+                        <a href="https://arxiv.org/abs/2208.11787" class="paper-link" target="_blank" rel="noopener noreferrer">arXiv →</a>
+                    </div>
+                    <div class="publication-authors">I Anagnostides, D Fotakis, P Patsilinakos (α-β)</div>
+                </div>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+
+            <div class="research-area">
+                <h3>Google Research</h3>
+                <p style="color: var(--color-secondary); margin-bottom: 0.5rem; font-style: italic;">
+                    Student researcher • May 2026 – August 2026
+                </p>
+            </div>
+            
+            <div class="research-area">
+                <h3>Google DeepMind</h3>
+                <p style="color: var(--color-secondary); margin-bottom: 0.5rem; font-style: italic;">
+                    Student researcher • June 2025 – August 2025
+                </p>
+            </div>
+
+            <div class="research-area">
+                <h3>Meta AI Research</h3>
+                <p style="color: var(--color-secondary); margin-bottom: 0.5rem; font-style: italic;">
+                    Research intern • May 2023 – August 2023
+                </p>
+            </div>
+
+            <div class="research-area">
+                <h3>Max Planck Institute for Informatics</h3>
+                <p style="color: var(--color-secondary); margin-bottom: 0.5rem; font-style: italic;">
+                    Research intern • June 2021 – August 2021, July 2020 – October 2020
+                </p>
+            </div>
+        </section>
+
+        <section id="service">
+            <h2>Academic Service</h2>
+            <p>
+                <strong>Senior program chair:</strong> AAAI 2027
+                <br><br>
+                <strong>Conference reviewing:</strong> EC (2025, 2026), NeurIPS (2023–2025), ICML (2022, 2024–2026), ICLR (2024–2027), AAAI (2024–2026), AISTATS (2021, 2025–2027), WINE 2026, AAMAS 2027, IASEAI 2027
+                <br><br>
+                <strong>Journal reviewing:</strong> Games and Economic Behavior (2022), Theoretical Computer Science (2023), IEEE/ACM Transactions on Networking (2023), International Journal on Approximate Reasoning (2024), IEEE Transactions on Neural Networks and Learning Systems (2024), European Journal of Operational Research (2025), Proceedings of the National Academy of Sciences (2025)
+                <br><br>
+                <strong>Sub-reviewing:</strong> STOC 2021, FOCS (2021, 2024), FCT 2021, MFCS 2023, CDC 2024
+            </p>
+        </section>
+    </main>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                const navHeight = document.querySelector('nav').offsetHeight;
+                const targetPosition = targetSection.offsetTop - navHeight - 20;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercent = (scrollTop / (documentHeight - windowHeight)) * 100;
+            
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        // Intersection observer for animations (optional enhancement)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.publication, .course-card, .research-area').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Toggle course topics dropdown
+        function toggleTopics() {
+            const content = document.getElementById('courseTopics');
+            const button = document.querySelector('.topics-toggle-btn');
+            
+            content.classList.toggle('open');
+            button.classList.toggle('active');
+        }
+        function toggleEarlierResearch() {
+        const content = document.getElementById('earlierResearch');
+        const button = event.currentTarget;
+        
+        content.classList.toggle('open');
+        button.classList.toggle('active');
+        }
+        function togglePicture(pictureId) {
+            const picture = document.getElementById(pictureId);
+            const button = event.currentTarget;
+            
+            picture.classList.toggle('open');
+            
+            if (picture.classList.contains('open')) {
+                button.textContent = 'Hide picture';
+            } else {
+                button.textContent = 'Show picture';
+            }
+        }
+    </script>
+</body>
+</html>
